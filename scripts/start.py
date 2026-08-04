@@ -1,9 +1,14 @@
 #!/usr/bin/env python3
 from pathlib import Path
-import subprocess, time, urllib.request
+import os
+import subprocess
+import time
+import urllib.request
 
-PROJECT = Path('/Users/gusu/Desktop/代码集合/skills管理系统')
-URL = 'http://127.0.0.1:4173'
+PROJECT = Path(__file__).resolve().parents[1]
+HOST = os.environ.get('SKILLS_HUB_HOST', '127.0.0.1')
+PORT = os.environ.get('SKILLS_HUB_PORT', '4173')
+URL = f'http://{HOST}:{PORT}'
 
 def running():
     try:
@@ -13,7 +18,12 @@ def running():
         return False
 
 if not running():
-    subprocess.Popen(['python3', 'server.py'], cwd=PROJECT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+    env = os.environ.copy()
+    env['SKILLS_HUB_HOST'] = HOST
+    env['SKILLS_HUB_PORT'] = PORT
+    subprocess.Popen(['python3', 'server.py'], cwd=PROJECT, env=env,
+                     stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                     start_new_session=True)
     for _ in range(20):
         time.sleep(.2)
         if running(): break

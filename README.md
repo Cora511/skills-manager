@@ -1,6 +1,6 @@
 # Skills Manager
 
-一个用于管理本机 Codex Skills 的 Skill 包。它把“查看已安装技能、同步技能信息、查询技能用法、启动本地管理界面”等操作整理成统一的工作规范，并提供两个辅助脚本。
+一个可移植的本地 Codex Skills 管理系统。它把“查看已安装技能、同步技能信息、查询技能用法、启动本地管理界面”等操作整理成统一的工作规范，并提供完整网页、后端服务和两个辅助脚本。
 
 ## 功能概览
 
@@ -8,6 +8,7 @@
 - 同步并查看本地 `SKILL.md` 的名称、描述、路径、修改时间和来源。
 - 通过自然语言指导 AI 打开 Skills 管理界面、刷新技能数据或查询某个 Skill 的用法。
 - 提供 `start.py` 和 `sync.py`，分别用于启动本地界面和检查同步结果。
+- 默认使用你设计的深色荧光绿 UI；网页源码开放，用户可以让 Agent 按自己的提示词修改。
 
 ## 目录结构
 
@@ -15,12 +16,16 @@
 skills-manager/
 ├── SKILL.md                 # 给 Codex/兼容 Agent 使用的技能说明
 ├── README.md                # 本使用教程
+├── server.py                # 本地 API 和静态文件服务
+├── index.html               # 网页结构
+├── app.js                   # 搜索、筛选、详情和同步逻辑
+├── style.css                # 默认网页 UI 样式
 └── scripts/
     ├── start.py             # 启动本地 Skills 管理界面
     └── sync.py              # 读取接口并输出同步统计
 ```
 
-> 注意：本仓库只包含 Skill 包。原本的可视化网页文件（`server.py`、`index.html`、`app.js`、`style.css`）位于本地项目的上一级目录，不在本仓库中。如果你要在另一台电脑完整运行网页，需要同时复制或单独整理这些网页文件。
+网页服务和 Skill 包现在位于同一个仓库，克隆后即可运行。
 
 ## 环境要求
 
@@ -79,16 +84,16 @@ Agent 会根据 `SKILL.md` 中的任务路由选择对应操作。查询某个 S
 ### 方式一：使用 Skill 脚本
 
 ```bash
-cd /Users/gusu/Desktop/代码集合/skills管理系统
-python3 skills-manager/scripts/start.py
+cd skills-manager
+python3 scripts/start.py
 ```
 
-脚本会检查 `http://127.0.0.1:4173/api/skills` 是否已经可用；如果服务未启动，会尝试启动上一级目录中的 `server.py`，然后打开浏览器。
+脚本会检查 `http://127.0.0.1:4173/api/skills` 是否已经可用；如果服务未启动，会自动启动当前仓库中的 `server.py`，然后打开浏览器。
 
 ### 方式二：直接启动服务
 
 ```bash
-cd /Users/gusu/Desktop/代码集合/skills管理系统
+cd skills-manager
 python3 server.py
 ```
 
@@ -103,8 +108,8 @@ http://127.0.0.1:4173
 服务启动后运行：
 
 ```bash
-cd /Users/gusu/Desktop/代码集合/skills管理系统
-python3 skills-manager/scripts/sync.py
+cd skills-manager
+python3 scripts/sync.py
 ```
 
 成功时会输出已发现的 Skill 数量，以及其中包含来源链接的数量。
@@ -160,10 +165,10 @@ description: 用一句话说明这个 Skill 什么时候使用
 
 ### 运行 `start.py` 后没有打开网页
 
-先确认上一级项目中存在 `server.py`，再手动执行：
+先确认仓库根目录中存在 `server.py`，再手动执行：
 
 ```bash
-cd /Users/gusu/Desktop/代码集合/skills管理系统
+cd skills-manager
 python3 server.py
 ```
 
@@ -172,16 +177,6 @@ python3 server.py
 ### 新 Skill 没有出现
 
 确认 Skill 目录位于扫描范围，并且文件名为大写的 `SKILL.md`。然后访问 `/api/skills` 检查服务端是否已经扫描到它。
-
-### 克隆仓库后脚本路径不适用
-
-当前脚本是为本机项目布局编写的，默认依赖：
-
-```text
-/Users/gusu/Desktop/代码集合/skills管理系统/server.py
-```
-
-如果你把仓库安装到其他电脑，请将 `scripts/start.py` 中的 `PROJECT` 改为网页项目根目录，或把网页服务文件整理到同一个可移植项目中。
 
 ### 如何确认 Skill 的真实来源
 
@@ -199,7 +194,43 @@ curl -s http://127.0.0.1:4173/api/skills
 修改本 Skill 的 Python 脚本后，可执行：
 
 ```bash
-python3 -m py_compile skills-manager/scripts/start.py skills-manager/scripts/sync.py
+python3 -m py_compile scripts/start.py scripts/sync.py server.py
+```
+
+## 个性化 UI
+
+默认网页会保持仓库内置的深色、荧光绿风格。用户可以直接修改 `index.html`、`style.css` 和 `app.js`，也可以让 Agent 执行类似提示：
+
+```text
+把 Skills Hub 改成浅色极简风，保留现有扫描、搜索、筛选和详情功能。
+```
+
+```text
+增加按来源筛选、标签筛选和中文界面，但不要改变 /api/skills 接口格式。
+```
+
+个性化只会影响用户自己的本地副本，不会自动改变 GitHub 仓库。若要把修改贡献回仓库，需要单独提交并推送。
+
+## 跨平台配置
+
+默认扫描当前用户的：
+
+```text
+~/.codex/skills
+~/.agents/skills
+~/.codex/plugins/cache
+```
+
+也可以通过环境变量传入自定义扫描目录。多个目录使用当前系统的路径分隔符（macOS/Linux 为 `:`）：
+
+```bash
+SKILLS_SCAN_ROOTS="$HOME/my-skills:$HOME/.codex/skills" python3 server.py
+```
+
+修改服务地址或端口：
+
+```bash
+SKILLS_HUB_HOST=127.0.0.1 SKILLS_HUB_PORT=5000 python3 server.py
 ```
 
 ## 贡献流程

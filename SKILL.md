@@ -6,16 +6,14 @@ compatibility: 需要 macOS、Python 3、可访问本地文件系统；可视化
 
 # Skills Manager
 
-这是本机 Skills 管理系统的操作规范。项目目录固定为：
-
-`/Users/gusu/Desktop/代码集合/skills管理系统`
+这是本机 Skills 管理系统的操作规范。项目根目录是当前 `SKILL.md` 所在 Skill 包的上一级目录；安装后不要依赖某个用户的绝对路径。
 
 ## 任务路由
 
-- 用户说“打开/启动 Skills 管理界面”：运行 `scripts/start.py`。它会启动本地服务（若尚未运行）并打开浏览器。
+- 用户说“打开/启动 Skills 管理界面”：运行 `scripts/start.py`。它会启动当前仓库内的本地服务（若尚未运行）并打开浏览器。
 - 用户说“同步/刷新/更新 Skills 数据”：运行 `scripts/sync.py`，确认扫描结果后告知数量。
 - 用户说“查看某个 Skill 的用法/来源”：先同步，再从管理界面或对应 `SKILL.md` 中读取内容；不要凭空编写用法。
-- 用户说“修改/增加/优化管理网页”：直接修改项目目录中的 `index.html`、`style.css`、`app.js` 或 `server.py`，完成后运行语法/接口检查，并说明改动。
+- 用户说“修改/增加/优化管理网页”：直接修改项目根目录中的 `index.html`、`style.css`、`app.js` 或 `server.py`，完成后运行语法/接口检查，并说明改动。
 - 用户说“新增一个 Skill”：优先写入 `~/.codex/skills/<skill-name>/SKILL.md`，必要时添加 `scripts/` 或 `references/`，然后同步管理界面。
 
 ## 同步范围
@@ -33,7 +31,7 @@ Skill 名称、描述、安装路径、修改时间和来源 URL 以 `SKILL.md` 
 修改网页后至少执行：
 
 ```bash
-node --check /Users/gusu/Desktop/代码集合/skills管理系统/app.js
+node --check app.js
 curl -s http://127.0.0.1:4173/api/skills
 ```
 

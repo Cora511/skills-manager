@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
-import json, urllib.request
+import json
+import os
+import urllib.request
 
-URL = 'http://127.0.0.1:4173/api/skills'
+HOST = os.environ.get('SKILLS_HUB_HOST', '127.0.0.1')
+PORT = os.environ.get('SKILLS_HUB_PORT', '4173')
+URL = f'http://{HOST}:{PORT}/api/skills'
 try:
     with urllib.request.urlopen(URL, timeout=3) as response:
         data = json.load(response)

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skills Hub · 技能管理系统</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient"></div>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">✳</span><div><strong>SKILLS<br/>HUB</strong><small>LOCAL REGISTRY</small></div></div>
+    <div class="side-label">WORKSPACE</div>
+    <nav><button class="nav-item active" data-view="all"><span>◈</span> All skills <b id="navCount">—</b></button><button class="nav-item" data-view="codex"><span>⌘</span> Codex native</button><button class="nav-item" data-view="agents"><span>◌</span> Agent library</button><button class="nav-item" data-view="plugin"><span>▣</span> Plugins cache</button></nav>
+    <div class="side-label">QUICK ACCESS</div>
+    <nav><button class="nav-item" data-filter="recent"><span>↻</span> Recently synced</button><button class="nav-item" data-filter="source"><span>↗</span> With source URL</button></nav>
+    <div class="sidebar-bottom"><div class="sync-dot"><i></i><span>LOCAL WATCHER</span></div><p>Scanning your local skill<br/>directories on demand.</p><code>⌘ K&nbsp; search skills</code></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div class="crumb">REGISTRY <span>/</span> OVERVIEW</div><div class="top-actions"><span class="last-sync" id="lastSync">NOT SYNCED</span><button class="sync-btn" id="syncBtn"><span>↻</span> Sync now</button></div></header>
+    <section class="hero"><div><div class="eyebrow">YOUR LOCAL INTELLIGENCE LAYER</div><h1>Everything your<br/><em>agents can do.</em></h1><p class="hero-copy">A living index of every skill installed in your workspace.<br/>Read the playbook. Follow the source. Put it to work.</p></div><div class="hero-orbit"><div class="orbit-ring r1"></div><div class="orbit-ring r2"></div><div class="orbit-core">✳<small>SYNCED<br/>LOCAL</small></div><span class="orbit-tag t1">SKILL.md</span><span class="orbit-tag t2">AUTO INDEX</span></div></section>
+    <section class="stats"><div><span class="stat-label">TOTAL SKILLS</span><strong id="total">—</strong></div><div><span class="stat-label">WITH SOURCE</span><strong id="withSource">—</strong></div><div><span class="stat-label">SKILL GROUPS</span><strong id="groups">—</strong></div><div class="stat-note"><i></i><span>All systems nominal<br/><small>Local files are the source of truth</small></span></div></section>
+    <section class="toolbar"><div class="section-title"><span class="eyebrow">LIBRARY / 01</span><h2>Installed skills</h2></div><div class="controls"><label class="search"><span>⌕</span><input id="search" placeholder="Search by name or capability…" /></label><select id="sort"><option value="name">A — Z</option><option value="recent">Recently updated</option></select></div></section>
+    <section class="grid" id="grid"><div class="loading">Reading local registry<span>•••</span></div></section>
+    <footer><span>SKILLS HUB v0.1</span><span id="roots">LOCAL PATHS / —</span></footer>
+  </main>
+  <dialog id="detail"><button class="close" id="close">×</button><div id="detailBody"></div></dialog>
+  <script src="app.js"></script>
+</body></html>
